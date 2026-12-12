@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game Launcher</title>
+  <style>
+    body {
+      background: #111827;
+      color: white;
+      font-family: Arial;
+      text-align: center;
+      padding: 40px 15px;
+    }
+
+    h1 { color: #38bdf8; }
+
+    button {
+      display: block;
+      width: 90%;
+      max-width: 320px;
+      margin: 20px auto;
+      padding: 16px;
+      border: 0;
+      border-radius: 12px;
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    .https { background: #38bdf8; }
+    .embed { background: #334155; color: white; }
+  </style>
+</head>
+<body>
+
+  <h1>🎮 Game Launcher</h1>
+  <p>Choose your game access method</p>
+
+  <button class="https"
+    onclick="window.open('https://nitro.car/', '_blank')">
+    Play Nitro.car
+  </button>
+
+  <button class="embed"
+    onclick="alert('Use an administrator-approved game embed URL here.')">
+    Embedded Game
+  </button>
+
+</body>
+</html>
