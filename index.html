@@ -8,43 +8,73 @@
     body {
       background: #111827;
       color: white;
-      font-family: Arial;
+      font-family: Arial, sans-serif;
       text-align: center;
       padding: 40px 15px;
     }
 
-    h1 { color: #38bdf8; }
-
     button {
       display: block;
-      width: 90%;
-      max-width: 320px;
-      margin: 20px auto;
+      width: 260px;
+      margin: 18px auto;
       padding: 16px;
-      border: 0;
+      border: none;
       border-radius: 12px;
       font-size: 17px;
       cursor: pointer;
     }
 
     .https { background: #38bdf8; }
-    .embed { background: #334155; color: white; }
+    .blob { background: #334155; color: white; }
   </style>
 </head>
 <body>
 
   <h1>🎮 Game Launcher</h1>
-  <p>Choose your game access method</p>
 
-  <button class="https"
-    onclick="window.open('https://nitro.car/', '_blank')">
-    Play Nitro.car
+  <button class="https" onclick="
+    window.open('https://nitro.car/', '_blank');
+  ">
+    Play Nitro.car (HTTPS)
   </button>
 
-  <button class="embed"
-    onclick="alert('Use an administrator-approved game embed URL here.')">
-    Embedded Game
+  <button class="blob" onclick="launchBlob()">
+    Open Blob Demo
   </button>
+
+  <script>
+    function launchBlob() {
+      const game = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <title>Blob Game Demo</title>
+        </head>
+        <body style="
+          background:#111827;
+          color:white;
+          font-family:Arial;
+          text-align:center;
+          padding:40px;
+        ">
+          <h1>Blob Launcher Works!</h1>
+          <p>This is a genuine Blob document.</p>
+          <a href="https://nitro.car/" style="color:#38bdf8">
+            Visit Nitro.car
+          </a>
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(
+        [game],
+        { type: "text/html" }
+      );
+
+      const url = URL.createObjectURL(blob);
+      window.open(url, "_blank");
+    }
+  </script>
 
 </body>
 </html>
